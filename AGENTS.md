@@ -93,6 +93,14 @@ Never use em dashes, semicolons, and other "complex" sentence constructions.
   owner to request it.
 - Keep public skills generic. Project-specific rules and domain experts belong
   in the consuming project.
+- Name new or renamed skills, add-ons, and reviewers in plain, everyday English.
+  Say what the skill does or checks. Do not use clever names or the names of
+  upstream projects or personas.
+- When you bring upstream skill text into this repo, copy it as written. Use a
+  script, not retyping or paraphrasing. Change only what this collection needs:
+  names, personas, parts that need tools it does not have, and punctuation its
+  voice bans. List every change in the PR. Credit the source in the README
+  Sources section.
 - Use existing skills before adding a new one. Do not add a dependency,
   registry, pin, updater, or workflow layer unless the repo truly needs it.
 - Keep `setup` project-local and self-healing. There is no separate setup
@@ -151,6 +159,7 @@ git diff --check
 bun run check
 ```
 
-Inspect the final diff. Report what changed, what was checked, and any real open
-items. Include reasoning and discussion when they help the owner evaluate the
+Inspect the final diff. Report what changed, what was left out and why, the
+choices you made, what was checked, and any real open items. Name the files or
+sections. Include reasoning and discussion when they help the owner evaluate the
 change or explore what comes next.
