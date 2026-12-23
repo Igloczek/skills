@@ -26,7 +26,8 @@ wrong, and what happens next.
 
 Steps 1 to 5 can run in one session, but hunters must not see each other's
 notes, and a verifier must not be the agent that found the candidate. Use fresh
-agents for both. When the owner has cleared another model vendor for this
+agents for both. Give each one the ground rules, the lab limits from step 1, and
+the steps it runs. When the owner has cleared another model vendor for this
 project's code and findings, give it at least one lane. Different models miss
 different things. Never send private code to a vendor nobody approved. A lane
 that fails, hangs, refuses, or comes back having checked nothing is a failed
@@ -57,7 +58,8 @@ exact build and start commands down so others can repeat them.
 Localhost is not isolation. Give the lab made-up data and throwaway credentials.
 Never copy a real `.env`, and never connect it to production, a shared database,
 or a real third-party account. Once dependencies are installed, block outbound
-network access, or say in the report that you could not.
+network access for the lab's processes, not the whole machine, or say in the
+report that you could not.
 
 ## 2. Lanes
 
@@ -109,39 +111,47 @@ fresh agent whose job is to kill it. Reject it when one of these is true:
 - Something earlier or later on the path stops it.
 - It is documented behavior, an accepted risk, or the user's own code.
 - It is only missing hardening, with no harm to show.
+- The claim is wrong. The code or the lab shows the harm does not happen.
 
 If it survives, reproduce it from scratch. Do not reuse the finder's output.
 
 - **Confirmed** needs a script that runs against the really built product and
   shows the harm, not just an odd status code. The script also runs a control:
   a similar harmless input that behaves correctly. Run it more than once.
-- **Plausible** means it survived but was not reproduced. Say what is missing.
+- **Plausible** means it survived, but you could not run the test that would
+  settle it. Say what is missing.
 - **Rejected** keeps its reason, so nobody has to hunt it again.
 
 Then decide whose bug it is. When a reference implementation or the framework
 on its own does the same thing, say so. It may be an upstream bug, or behavior
 users already expect.
 
-Take severity from what the attacker needs, not from the name of the bug class.
-Start at the first line that fits, and go lower when the harm is small:
+Take severity from what the attacker needs and how bad the harm is, not from the
+name of the bug class. The hurdles are a login, a non-default option, a user's
+action, and local access.
 
-- **critical**: remote, no login, default configuration, and it gives code
-  execution or full access to data
-- **high**: remote, no login, default configuration, serious harm
-- **medium**: needs a login, a common non-default option, or a user's action
-- **low**: needs several of those, or local access, or the harm is minor
+- **critical**: remote, no hurdle, and it gives code execution or full access to
+  data
+- **high**: remote, no hurdle, other serious harm
+- **medium**: serious harm behind one hurdle: a login, a non-default option, or
+  a user's action
+- **low**: two or more hurdles, or local access, or the harm is minor
+
+For each confirmed and plausible finding, describe a fix. Do not apply it.
 
 ## 5. Report
 
 One private file, outside the repository, readable only by the owner. The
-verdict comes first, then confirmed, plausible, and rejected. Include what was
+status comes first, then confirmed, plausible, and rejected. Include what was
 not covered and which lanes failed. A reader must be able to reproduce every
 confirmed finding from the report alone.
 
 ## Output
 
 The report holds every field below. In chat, return only the status, the number
-of findings per severity, and the report path. Chats get logged and shared.
+of confirmed and plausible findings per severity, counted separately, and the
+report path. If the status is not `DONE`, add one line on why, with no finding
+details. Chats get logged and shared.
 
 ```text
 Status: DONE|INCOMPLETE|BLOCKED
@@ -150,8 +160,14 @@ Lanes: <angle, model, finished or failed, what it did not cover>
 Confirmed: <severity, path:line, attacker, harm, reproduction, whose bug, fix>
 Plausible: <the same, plus what is missing>
 Rejected: <claim and reason>
+Checked and solid: <what held up, and how you checked>
 Not covered: <attack surface nobody checked>
 Report: <private path>
 ```
 
-`INCOMPLETE` means a lane or a verification failed. It is not a clean result.
+`DONE` means every lane and verification finished. Plausible and rejected
+findings do not change that. `INCOMPLETE` means a lane failed, the lab did not
+run, or a candidate never got a finished verification. It is not a clean result.
+`BLOCKED` means you could not audit at all, for example with no permission or no
+code. A lab that will not build does not stop the audit. Hunt by reading the
+code.
