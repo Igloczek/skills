@@ -26,10 +26,11 @@ wrong, and what happens next.
 
 Steps 1 to 5 can run in one session, but hunters must not see each other's
 notes, and a verifier must not be the agent that found the candidate. Use fresh
-agents for both. When agents from another model vendor are available, give them
-at least one lane. Different models miss different things. A lane that fails,
-hangs, refuses, or comes back having checked nothing is a failed lane. Say so in
-the report. Do not quietly swap in another one.
+agents for both. When the owner has cleared another model vendor for this
+project's code and findings, give it at least one lane. Different models miss
+different things. Never send private code to a vendor nobody approved. A lane
+that fails, hangs, refuses, or comes back having checked nothing is a failed
+lane. Say so in the report. Do not quietly swap in another one.
 
 ## 1. Threat model
 
@@ -52,6 +53,11 @@ Then build a **lab**: the real product, built the way users build it, running
 locally with realistic content. For a library or plugin, build a small app that
 uses it as its docs say. Plant marker secrets where a leak would show. Write the
 exact build and start commands down so others can repeat them.
+
+Localhost is not isolation. Give the lab made-up data and throwaway credentials.
+Never copy a real `.env`, and never connect it to production, a shared database,
+or a real third-party account. Once dependencies are installed, block outbound
+network access, or say in the report that you could not.
 
 ## 2. Lanes
 
@@ -127,11 +133,15 @@ Start at the first line that fits, and go lower when the harm is small:
 
 ## 5. Report
 
-One private file. The verdict comes first, then confirmed, plausible, and
-rejected. Include what was not covered and which lanes failed. A reader must be
-able to reproduce every confirmed finding from the report alone.
+One private file, outside the repository, readable only by the owner. The
+verdict comes first, then confirmed, plausible, and rejected. Include what was
+not covered and which lanes failed. A reader must be able to reproduce every
+confirmed finding from the report alone.
 
 ## Output
+
+The report holds every field below. In chat, return only the status, the number
+of findings per severity, and the report path. Chats get logged and shared.
 
 ```text
 Status: DONE|INCOMPLETE|BLOCKED
