@@ -248,16 +248,17 @@ experts from that project's own docs.
 
 ### Add-ons
 
-| Skill         | Does                                            |
-| ------------- | ----------------------------------------------- |
-| `deep-design` | Check module boundaries before a risky change.  |
-| `how`         | Trace existing code and data flow.              |
-| `prototype`   | Answer one design question with throwaway code. |
-| `research`    | Check outside facts with sources.               |
-| `ui-dev`      | Build UI changes with basic accessibility.      |
-| `ux-proof`    | Check a user flow in the real UI.               |
-| `wayfinder`   | Split genuinely multi-session work.             |
-| `why`         | Recover intent from code, docs, and history.    |
+| Skill            | Does                                            |
+| ---------------- | ----------------------------------------------- |
+| `deep-design`    | Check module boundaries before a risky change.  |
+| `how`            | Trace existing code and data flow.              |
+| `prototype`      | Answer one design question with throwaway code. |
+| `research`       | Check outside facts with sources.               |
+| `security-audit` | Find reproducible vulnerabilities in a project. |
+| `ui-dev`         | Build UI changes with basic accessibility.      |
+| `ux-proof`       | Check a user flow in the real UI.               |
+| `wayfinder`      | Split genuinely multi-session work.             |
+| `why`            | Recover intent from code, docs, and history.    |
 
 ## Sources
 
@@ -268,5 +269,10 @@ Ideas and useful patterns came from:
 - [mattpocock/skills](https://github.com/mattpocock/skills)
 - [axiomhq/gilfoyle](https://github.com/axiomhq/gilfoyle)
 - [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)
+- [anthropics/defending-code-reference-harness](https://github.com/anthropics/defending-code-reference-harness)
+- [getsentry/skills](https://github.com/getsentry/skills)
+- [vercel-labs/deepsec](https://github.com/vercel-labs/deepsec)
+- [trailofbits/skills](https://github.com/trailofbits/skills)
+- [Brocards for vulnerability triage](https://vulnbrocards.com/)
 - [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill)
 - [jakubkrehel/make-interfaces-feel-better](https://github.com/jakubkrehel/make-interfaces-feel-better)
